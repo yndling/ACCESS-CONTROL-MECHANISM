@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ filename }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; }
+  </style>
+</head>
+<body>
+  <h1>{{ filename }}</h1>
+  <p>Access mode: <strong>{{ action }}</strong></p>
+  <p>{{ content }}</p>
+  <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+</body>
+</html>

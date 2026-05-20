@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MFA</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 360px; margin: 3rem auto; }
+    input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+    .error { color: #b00020; }
+    .hint { color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Multi-Factor Authentication</h1>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<p class="error">{{ messages[0] }}</p>{% endif %}
+  {% endwith %}
+  {% if otp_hint %}
+    <p class="hint">Debug OTP: <strong>{{ otp_hint }}</strong></p>
+  {% endif %}
+  <form method="POST">
+    <input name="otp" placeholder="6-digit OTP" required autocomplete="one-time-code">
+    <button type="submit">Verify</button>
+  </form>
+</body>
+</html>

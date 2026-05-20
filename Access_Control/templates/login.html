@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 360px; margin: 3rem auto; }
+    label { display: block; margin-top: 0.75rem; }
+    input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Login</h1>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<p class="error">{{ messages[0] }}</p>{% endif %}
+  {% endwith %}
+  <form method="POST">
+    <label>Username
+      <input name="username" placeholder="admin or staff" required>
+    </label>
+    <label>Password
+      <input name="password" type="password" placeholder="Password" required>
+    </label>
+    <button type="submit">Login</button>
+  </form>
+</body>
+</html>

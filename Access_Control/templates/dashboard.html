@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; }
+    .error { color: #b00020; }
+    ul { padding-left: 1.25rem; }
+    a { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard</h1>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<p class="error">{{ messages[0] }}</p>{% endif %}
+  {% endwith %}
+  <p>User role: <strong>{{ role }}</strong></p>
+  <p>MAC clearance: <strong>{{ level }}</strong></p>
+
+  <h2>Files (DAC + MAC)</h2>
+  <ul>
+    {% for name in files %}
+      <li>
+        {{ name }} —
+        <a href="{{ url_for('file_access', filename=name, action='r') }}">Read</a>
+        <a href="{{ url_for('file_access', filename=name, action='w') }}">Write</a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if role == 'admin' %}
+    <p><a href="{{ url_for('admin_page') }}">Admin page (RBAC)</a></p>
+  {% endif %}
+
+  <p><a href="{{ url_for('logout') }}">Logout</a></p>
+</body>
+</html>
